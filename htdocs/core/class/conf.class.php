@@ -38,8 +38,8 @@ class Conf extends stdClass
 {
 	use DolDeprecationHandler;
 	/**
-	 * When true, indicates to the DeprecationHandler that this
-	 * class supports dynamic properties.
+	 * @var bool When true, indicates to the DeprecationHandler that this
+	 *           class supports dynamic properties.
 	 */
 	protected $enableDynamicProperties = true;
 
@@ -1196,12 +1196,12 @@ class Conf extends stdClass
 				$this->project->task->warning_delay = (getDolGlobalInt('MAIN_DELAY_TASKS_TODO', 7) * 86400);
 			}
 
-			if (isset($this->order)) {
-				$this->order->client = new stdClass();
-				$this->order->fournisseur = new stdClass();
-				$this->order->client->warning_delay = getDolGlobalInt('MAIN_DELAY_ORDERS_TO_PROCESS', 2) * 86400;
-				$this->order->fournisseur->warning_delay = getDolGlobalInt('MAIN_DELAY_SUPPLIER_ORDERS_TO_PROCESS', 7) * 86400;
-			}
+			// if (isset($this->order)) {  // Always set through constructor
+			$this->order->client = new stdClass();
+			$this->order->fournisseur = new stdClass();
+			$this->order->client->warning_delay = getDolGlobalInt('MAIN_DELAY_ORDERS_TO_PROCESS', 2) * 86400;
+			$this->order->fournisseur->warning_delay = getDolGlobalInt('MAIN_DELAY_SUPPLIER_ORDERS_TO_PROCESS', 7) * 86400;
+			// }
 			if (isset($this->propal)) {
 				$this->propal->cloture = new stdClass();
 				$this->propal->facturation = new stdClass();
@@ -1221,19 +1221,18 @@ class Conf extends stdClass
 				$this->invoice->client->warning_delay = getDolGlobalInt('MAIN_DELAY_CUSTOMER_BILLS_UNPAYED') * 86400;
 				$this->invoice->fournisseur->warning_delay = getDolGlobalInt('MAIN_DELAY_SUPPLIER_BILLS_TO_PAY') * 86400;
 			}
-			if (isset($this->contract)) {
-				$this->contract->services = new stdClass();
-				$this->contract->services->inactifs = new stdClass();
-				$this->contract->services->expires = new stdClass();
-				$this->contract->services->inactifs->warning_delay = getDolGlobalInt('MAIN_DELAY_NOT_ACTIVATED_SERVICES') * 86400;
-				$this->contract->services->expires->warning_delay = getDolGlobalInt('MAIN_DELAY_RUNNING_SERVICES') * 86400;
-			}
+
+			$this->contract->services = new stdClass();
+			$this->contract->services->inactifs = new stdClass();
+			$this->contract->services->expires = new stdClass();
+			$this->contract->services->inactifs->warning_delay = getDolGlobalInt('MAIN_DELAY_NOT_ACTIVATED_SERVICES') * 86400;
+			$this->contract->services->expires->warning_delay = getDolGlobalInt('MAIN_DELAY_RUNNING_SERVICES') * 86400;
+
 
 			$this->bank->rappro	= new stdClass();
 			$this->bank->cheque	= new stdClass();
 			$this->bank->rappro->warning_delay = getDolGlobalInt('MAIN_DELAY_TRANSACTIONS_TO_CONCILIATE') * 86400;
 			$this->bank->cheque->warning_delay = getDolGlobalInt('MAIN_DELAY_CHEQUES_TO_DEPOSIT') * 86400;
-
 			if (isset($this->expensereport)) {
 				$this->expensereport->approve = new stdClass();
 				$this->expensereport->approve->warning_delay = getDolGlobalInt('MAIN_DELAY_EXPENSEREPORTS') * 86400;
