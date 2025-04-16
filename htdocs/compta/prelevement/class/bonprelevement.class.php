@@ -1079,12 +1079,12 @@ class BonPrelevement extends CommonObject
 		// Check params
 		if ($type != 'bank-transfer') {
 			if (empty($format)) {
-				$this->error = 'ErrorBadParametersForDirectDebitFileCreate';
+				$this->error = 'ErrorBadParametersForDirectDebitFileCreateFormat';
 				return -1;
 			}
 		}
 		if (!is_int($dids) || !is_array($dids)) {
-			$this->error = 'ErrorBadParametersForDirectDebitFileCreate';
+			$this->error = 'ErrorBadParametersForDirectDebitFileCreateDids';
 			return -1;
 		}
 
