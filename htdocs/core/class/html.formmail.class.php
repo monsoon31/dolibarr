@@ -473,13 +473,13 @@ class FormMail extends Form
 		// phpcs:enable
 		global $conf, $langs, $user, $hookmanager, $form;
 
-		// Required to show preview wof mail attachments
-		require_once DOL_DOCUMENT_ROOT.'/core/class/html.formfile.class.php';
-		$formfile = new FormFile($this->db);
-
 		if (!is_object($form)) {
 			$form = new Form($this->db);
 		}
+
+		// Required to show editor assistants
+		require_once DOL_DOCUMENT_ROOT.'/core/class/html.formfile.class.php';
+		$formfile = new FormFile($this->db);
 
 		require_once DOL_DOCUMENT_ROOT.'/core/class/html.formai.class.php';
 		$formai = new FormAI($this->db);
@@ -1495,7 +1495,7 @@ class FormMail extends Form
 	/**
 	 * Return HTML code for selection of email layout
 	 *
-	 * @param   string      $htmlContent    	HTML name of WYSIWYG field to fill
+	 * @param   string      $htmlContent    	HTML name of WYSIWYG field to fill once layout has been chosen
 	 * @param	string		$showlinktolayout	Show link to layout
 	 * @return  string                      	HTML for model email boxes
 	 */
@@ -1506,10 +1506,6 @@ class FormMail extends Form
 		require_once DOL_DOCUMENT_ROOT.'/core/lib/emaillayout.lib.php';
 		require_once DOL_DOCUMENT_ROOT.'/core/lib/files.lib.php';
 		require_once DOL_DOCUMENT_ROOT.'/website/class/websitepage.class.php';
-
-		// Fetch blogs
-		$websitepage = new WebsitePage($this->db);
-		$arrayofblogs = $websitepage->fetchAll('', 'DESC', 'date_creation', 0, 0, array('type_container' => 'blogpost'));
 
 		$out = '<div id="template-selector" class="template-selector email-layout-container hidden" style="display:none;">';
 
@@ -1547,6 +1543,11 @@ class FormMail extends Form
 		$out .= '</div>';
 
 		// Prepare the array for multiselect
+
+		// Fetch blogs
+		$websitepage = new WebsitePage($this->db);
+		$arrayofblogs = $websitepage->fetchAll('', 'DESC', 'date_creation', 0, 0, array('type_container' => 'blogpost'));
+
 		$blogArray = array();
 		if (!empty($arrayofblogs)) {
 			foreach ($arrayofblogs as $blog) {
@@ -1560,25 +1561,21 @@ class FormMail extends Form
 		$out .= self::multiselectarray('blogpost-select', $blogArray, array(), 0, 0, 'minwidth200');
 		$out .= '</div>';
 
+		$out .= '<!-- Js code to manage choice of an email layout -->'."\n";
 		$out .= '<script type="text/javascript">
-      $(document).ready(function() {
-        $(".template-option").click(function() {
-          var template = $(this).data("template");
-          var subject = jQuery("#subject").val();
-          var fromtype = jQuery("#fromtype").val();
-          var sendto = jQuery("#sendto").val();
-          var sendtocc = jQuery("#sendtocc").val();
-          var sendtoccc = jQuery("#sendtoccc").val();
+      	$(document).ready(function() {
+        	$(".template-option").click(function() {
+				var template = $(this).data("template");
+				var subject = jQuery("#subject").val();
+				var fromtype = jQuery("#fromtype").val();
+				var sendto = jQuery("#sendto").val();
+				var sendtocc = jQuery("#sendtocc").val();
+				var sendtoccc = jQuery("#sendtoccc").val();
 
 				console.log("We choose a layout for email template=" + template + ", subject="+subject);
 
 				$(".template-option").removeClass("selected");
 				$(this).addClass("selected");
-
-				var subject = $("#sujet").val();
-
-				var contentHtml = $(this).data("content");
-				contentHtml = contentHtml.replace(/__SUBJECT__/g, subject);
 
 				if (template === "news") {
 					$("#post-dropdown-container").show();
@@ -1591,15 +1588,14 @@ class FormMail extends Form
 						type: "POST",
 						url: "'.DOL_URL_ROOT.'/core/ajax/mailtemplate.php",
 						data: {
+							token: csrfToken,
 							template: template,
 							subject: subject,
 							fromtype: fromtype,
 							sendto: sendto,
 							sendtocc: sendtocc,
 							sendtoccc: sendtoccc,
-							content: contentHtml,
-							selectedPosts: "[]",
-							token: csrfToken
+							selectedPosts: "[]"
 						},
 						success: function(response) {
 							jQuery("#'.$htmlContent.'").val(response);
@@ -1633,7 +1629,7 @@ class FormMail extends Form
 					},
 					success: function(response) {
 						var selectedPosts = JSON.parse(response);
-						var subject = $("#sujet").val();
+						var subject = $("#subject").val();
 
 						contentHtml = contentHtml.replace(/__SUBJECT__/g, subject);
 
@@ -1641,9 +1637,14 @@ class FormMail extends Form
 							type: "POST",
 							url: "/core/ajax/mailtemplate.php",
 							data: {
-								content: contentHtml,
-								selectedPosts: selectedIds.join(","),
-								token: csrfToken
+								token: csrfToken,
+								template: template,
+								subject: subject,
+								fromtype: fromtype,
+								sendto: sendto,
+								sendtocc: sendtocc,
+								sendtoccc: sendtoccc,
+								selectedPosts: selectedIds.join(",")
 							},
 							success: function(response) {
 								jQuery("#'.$htmlContent.'").val(response);
