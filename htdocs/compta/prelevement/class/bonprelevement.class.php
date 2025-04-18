@@ -1059,9 +1059,9 @@ class BonPrelevement extends CommonObject
 	 *  @param	int	    $notrigger			Disable triggers
 	 *  @param	string	$type				'direct-debit' or 'bank-transfer'
 	 * 	@param	int|array<int>	$dids	ID(s) of existing payment request(s).
-	 * 										- If $dids is 0, we use all existing requests.
-	 * 										- If $dids is an int > 0, we use the existing payment request.
-     *                                      - If $dids is an array, the created BonsPrelevement will include these payment requests.
+	 * 									- If $dids is 0, we use all existing requests.
+	 * 									- If $dids is an int > 0, we use the existing payment request.
+     * 									- If $dids is an array, the created BonsPrelevement will include these payment requests.
 	 *  @param	int		$fk_bank_account	Bank account ID the receipt is generated for. Will use the ID into the setup of module Direct Debit or Credit Transfer if 0.
 	 *  @param	string	$sourcetype			'invoice' or 'salary'
 	 *	@return	int							Return integer <0 if KO, No of invoice included into file if OK
