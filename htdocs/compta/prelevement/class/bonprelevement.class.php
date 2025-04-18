@@ -1156,7 +1156,7 @@ class BonPrelevement extends CommonObject
 		$factures_errors = array();
 
 		if (!$error) {
-			dol_syslog(__METHOD__ . " Read invoices for dids=" . implode(',',$dids), LOG_DEBUG);
+			dol_syslog(__METHOD__ . " Read invoices for dids=" . implode(',', $dids), LOG_DEBUG);
 
 			$sql = "SELECT f.rowid, pd.rowid as pfdrowid";
 			$sql .= ", f.".$this->db->sanitize($socOrUser);		// fk_soc or fk_user
