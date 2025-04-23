@@ -1058,7 +1058,7 @@ class BonPrelevement extends CommonObject
 	 *  @param  int  	$executiondate		Date to execute the transfer
 	 *  @param	int	    $notrigger			Disable triggers
 	 *  @param	string	$type				'direct-debit' or 'bank-transfer'
-	 * 	@param	int|array<int>	$dids	ID(s) of existing payment request(s).
+	 * 	@param	array<int>|int	$dids	ID(s) of existing payment request(s).
 	 * 									- If $dids is 0, we use all existing requests.
 	 * 									- If $dids is an int > 0, we use the existing payment request.
 	 * 									- If $dids is an array, the created BonsPrelevement will include these payment requests.
