@@ -1083,7 +1083,7 @@ class BonPrelevement extends CommonObject
 				return -1;
 			}
 		}
-		if (!is_int($dids) || !is_array($dids)) {
+		if (!is_int($dids) && !is_array($dids)) {
 			$this->error = 'ErrorBadParametersForDirectDebitFileCreateDids';
 			return -1;
 		}
