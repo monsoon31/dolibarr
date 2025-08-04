@@ -445,3 +445,7 @@ ThisIdNotDefined=Id not defined
 OperNotDefined=Payment method not defined
 EmptyMessageNotAllowedError=Empty message is not allowed
 SomeShipmentExists=Error, there is some shipment linked to the order. Deletion refused.
+ErrorNoValueForSelectListType=Error, a value for this type of field is mandatory
+ErrorBankTransferNoPaymentRequestSelected=No payment request is selected. Please select a request.
+ErrorBadParametersForDirectDebitFileCreateFormat=Error creating debit file : format is empty.
+ErrorBadParametersForDirectDebitFileCreateDids=Error creating debit file : requests ID(s) are not int nor array.
