@@ -97,7 +97,7 @@ class doc_generic_ticket_odt extends ModelePDFTicket
 	 *	@param	Translate	$langs      Lang object to use for output
 	 *	@return string       			Description
 	 */
-	public function info($langs)
+	public function info(Translate $langs): string
 	{
 		global $langs;
 

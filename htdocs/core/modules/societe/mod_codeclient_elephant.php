@@ -79,7 +79,7 @@ class mod_codeclient_elephant extends ModeleThirdPartyCode
 	 *  @param	Translate	$langs		Object langs
 	 *  @return string      			Description of module
 	 */
-	public function info($langs)
+	public function info(Translate $langs): string
 	{
 		global $conf, $mc;
 		global $form;

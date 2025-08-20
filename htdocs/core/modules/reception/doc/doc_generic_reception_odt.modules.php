@@ -99,7 +99,7 @@ class doc_generic_reception_odt extends ModelePdfReception
 	 *  @param	Translate	$langs      Lang object to use for output
 	 *  @return string       			Description
 	 */
-	public function info($langs)
+	public function info(Translate $langs): string
 	{
 		global $conf, $langs;
 
