@@ -1950,13 +1950,18 @@ class Categorie extends CommonObject
 		}
 
 		if (file_exists($dir)) {
+			$moreinfo = [
+				'gen_or_uploaded' => 'uploaded',
+				'src_object_type' => $this->table_element,
+				'src_object_id' => $this->id,
+			];
 			if (is_array($file['name'])) {
 				$nbfile = count($file['name']);
 				for ($i = 0; $i < $nbfile; $i++) {
 					$originImage = $dir.$file['name'][$i];
 
 					// Cree fichier en taille origine
-					dol_move_uploaded_file($file['tmp_name'][$i], $originImage, 1, 0, 0);
+					dol_move_uploaded_file($file['tmp_name'][$i], $originImage, 1, 0, 0, 0, 'addedfile', '', $moreinfo);
 
 					if (file_exists($originImage)) {
 						// Create thumbs
@@ -1967,7 +1972,7 @@ class Categorie extends CommonObject
 				$originImage = $dir.$file['name'];
 
 				// Cree fichier en taille origine
-				dol_move_uploaded_file($file['tmp_name'], $originImage, 1, 0, 0);
+				dol_move_uploaded_file($file['tmp_name'], $originImage, 1, 0, 0, 0, 'addedfile', '', $moreinfo);
 
 				if (file_exists($originImage)) {
 					// Create thumbs
